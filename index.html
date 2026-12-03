@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome To... ♡ Sweet Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-pink: #f8dfe3;
+      --choco-dark: #452922;
+      --choco-mid: #5d382f;
+      --choco-light: #7c4d41;
+      --ribbon-pink: #f4c6cf;
+      --ribbon-shadow: #d696a4;
+      --cream: #fffafb;
+      --text-brown: #633d33;
+      --text-pink: #c27889;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-pink);
+      background-image: radial-gradient(var(--choco-dark) 4.5px, transparent 4.5px);
+      background-size: 90px 90px;
+      background-position: 0 0, 45px 45px;
+      font-family: 'Nunito', sans-serif;
+      color: var(--text-brown);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 12px 50px;
+    }
+
+    /* Barra flutuante de personalização */
+    .toolbar {
+      background: rgba(255, 250, 251, 0.92);
+      border: 2px dashed var(--ribbon-shadow);
+      border-radius: 30px;
+      padding: 8px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(69, 41, 34, 0.12);
+      font-size: 0.85rem;
+    }
+
+    .toolbar span {
+      font-weight: 700;
+      color: var(--choco-dark);
+    }
+
+    .tool-btn {
+      background: var(--ribbon-pink);
+      border: 1.5px solid var(--choco-dark);
+      color: var(--choco-dark);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.15s;
+    }
+
+    .tool-btn:hover {
+      background: #efb3bf;
+      transform: translateY(-1px);
+    }
+
+    .tool-btn.active {
+      background: var(--choco-dark);
+      color: var(--cream);
+    }
+
+    /* Container Principal estilo Barra de Chocolate */
+    .main-card {
+      width: 100%;
+      max-width: 720px;
+      background-color: var(--choco-dark);
+      border: 5px solid var(--choco-dark);
+      border-radius: 10px;
+      box-shadow: 0 12px 30px rgba(69, 41, 34, 0.25);
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Topo com Fita Rosa e Laço */
+    .top-ribbon-area {
+      background: linear-gradient(180deg, #4b2d25 0%, #3d231d 100%);
+      height: 58px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      border-bottom: 3px solid #2e1914;
+    }
+
+    .ribbon-band {
+      width: 100%;
+      height: 12px;
+      background: linear-gradient(180deg, #f9d8df 0%, var(--ribbon-pink) 50%, #df9fae 100%);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.35);
+    }
+
+    .top-bow {
+      position: absolute;
+      right: 65px;
+      top: 4px;
+      width: 140px;
+      height: 54px;
+      pointer-events: none;
+    }
+
+    /* Barra de Chocolate Texturizada + Placa Welcome To... */
+    .chocolate-header {
+      background-color: #533229;
+      background-image: 
+        linear-gradient(90deg, rgba(35,18,14,0.6) 2px, transparent 2px, transparent calc(100% - 2px), rgba(255,255,255,0.08) calc(100% - 2px)),
+        linear-gradient(180deg, rgba(255,255,255,0.12) 2px, transparent 2px, transparent calc(100% - 2px), rgba(30,15,12,0.7) calc(100% - 2px));
+      background-size: 90px 44px;
+      padding: 16px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      position: relative;
+    }
+
+    .choco-heart-deco {
+      font-size: 1.7rem;
+      filter: drop-shadow(0 3px 3px rgba(0,0,0,0.4));
+      user-select: none;
+    }
+
+    .welcome-banner {
+      background: var(--cream);
+      border: 3px solid var(--choco-dark);
+      outline: 3px dashed var(--cream);
+      outline-offset: -6px;
+      border-radius: 8px;
+      padding: 6px 34px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.35);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .welcome-banner::before,
+    .welcome-banner::after {
+      content: "🎀";
+      font-size: 1.5rem;
+      position: absolute;
+      filter: sepia(0.25) hue-rotate(-10deg);
+    }
+
+    .welcome-banner::before { left: -18px; }
+    .welcome-banner::after { right: -18px; }
+
+    .welcome-text {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.35rem;
+      color: var(--choco-dark);
+      letter-spacing: 1px;
+      line-height: 1.1;
+    }
+
+    /* Faixa de Renda e Babados */
+    .lace-divider {
+      width: 100%;
+      height: 58px;
+      background-color: #f9d8df;
+      background-image: 
+        radial-gradient(circle at 12px 0, var(--cream) 10px, transparent 11px),
+        radial-gradient(circle at 12px 58px, var(--choco-dark) 10px, transparent 11px);
+      background-size: 24px 58px;
+      border-top: 4px solid var(--cream);
+      border-bottom: 4px solid var(--choco-dark);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      overflow: hidden;
+    }
+
+    .lace-divider::after {
+      content: "♥   ♥   ♥   ♥   ♥   ♥   ♥   ♥   ♥   ♥   ♥   ♥";
+      color: var(--choco-dark);
+      font-size: 0.75rem;
+      letter-spacing: 6px;
+      opacity: 0.85;
+    }
+
+    /* Corpo Principal com Listra Diagonal de Fundo */
+    .body-wrapper {
+      background: repeating-linear-gradient(
+        -45deg,
+        #4e3028,
+        #4e3028 16px,
+        #5b3930 16px,
+        #5b3930 32px
+      );
+      padding: 18px 16px;
+    }
+
+    /* Caixa Interna Creme com Borda de Renda */
+    .inner-box {
+      background-color: var(--cream);
+      border: 4px solid var(--choco-dark);
+      border-radius: 14px;
+      padding: 18px;
+      position: relative;
+      box-shadow: inset 0 0 0 4px #f7dce2;
+    }
+
+    /* Controle de Páginas (Slides) */
+    .page-slide {
+      display: none;
+      animation: fadeSlide 0.35s ease;
+    }
+
+    .page-slide.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Layout Página 1 (Home) */
+    .home-grid {
+      display: grid;
+      grid-template-columns: 205px 1fr;
+      gap: 18px;
+    }
+
+    /* Coluna Esquerda (Avatar + Redes) */
+    .left-col {
+      background-color: var(--choco-dark);
+      border-radius: 12px;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: var(--cream);
+    }
+
+    .avatar-frame {
+      width: 156px;
+      height: 156px;
+      background: var(--cream);
+      border: 4px dashed var(--ribbon-pink);
+      border-radius: 12px;
+      padding: 4px;
+      position: relative;
+      margin-top: 8px;
+      margin-bottom: 14px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .avatar-frame:hover {
+      transform: scale(1.02);
+    }
+
+    .avatar-bow-top {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 2rem;
+      z-index: 2;
+      pointer-events: none;
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.4));
+    }
+
+    .avatar-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .change-photo-hint {
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(69, 41, 34, 0.85);
+      color: #fff;
+      font-size: 0.68rem;
+      padding: 2px 8px;
+      border-radius: 10px;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.2s;
+      pointer-events: none;
+    }
+
+    .avatar-frame:hover .change-photo-hint,
+    .photo-tile:hover .change-photo-hint,
+    .char-avatar:hover .change-photo-hint {
+      opacity: 1;
+    }
+
+    .ribbon-divider-small {
+      width: 90%;
+      height: 8px;
+      background: var(--ribbon-pink);
+      border-radius: 4px;
+      margin-bottom: 14px;
+      position: relative;
+    }
+
+    .ribbon-divider-small::after {
+      content: "🎀";
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.1rem;
+    }
+
+    /* Botões Sociais */
+    .social-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .social-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .social-icon-box {
+      width: 30px;
+      height: 30px;
+      border: 1.5px solid var(--ribbon-pink);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      color: var(--ribbon-pink);
+      flex-shrink: 0;
+    }
+
+    .social-pill {
+      flex: 1;
+      background: var(--cream);
+      color: var(--choco-dark);
+      border-radius: 6px;
+      padding: 4px 10px;
+      text-align: center;
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.25rem;
+      text-decoration: none;
+      transition: background 0.2s;
+      display: block;
+    }
+
+    .social-pill:hover {
+      background: #f9dfe5;
+    }
+
+    /* Coluna Direita (Conteúdo) */
+    .right-col {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 14px;
+      align-content: start;
+    }
+
+    .name-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.3rem;
+      color: var(--text-pink);
+      text-align: center;
+      margin-bottom: 2px;
+    }
+
+    .pink-bow-hr {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin: 4px 0 8px;
+      color: var(--ribbon-shadow);
+      font-size: 0.85rem;
+    }
+
+    .pink-bow-hr::before,
+    .pink-bow-hr::after {
+      content: "";
+      flex: 1;
+      height: 2px;
+      background: repeating-linear-gradient(90deg, var(--ribbon-pink) 0 6px, transparent 6px 9px);
+    }
+
+    .info-tags {
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--choco-dark);
+      margin-bottom: 8px;
+    }
+
+    .bio-snippet {
+      font-size: 0.82rem;
+      line-height: 1.45;
+      text-align: center;
+      color: var(--text-brown);
+      margin-bottom: 10px;
+    }
+
+    .heart-line {
+      text-align: center;
+      font-size: 0.72rem;
+      letter-spacing: 3px;
+      color: var(--text-pink);
+      margin: 8px 0;
+      user-select: none;
+    }
+
+    .section-script-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2rem;
+      color: var(--text-pink);
+      text-align: center;
+      margin-top: 4px;
+    }
+
+    .about-box {
+      font-size: 0.83rem;
+      line-height: 1.5;
+      text-align: center;
+      color: var(--text-brown);
+      padding: 4px 6px;
+    }
+
+    /* Sub-coluna lateral direita (Guarda-chuva / lista / grade 2x2) */
+    .side-mini-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .top-quote-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cute-sticker {
+      font-size: 2.3rem;
+      filter: drop-shadow(0 2px 3px rgba(194, 120, 137, 0.35));
+    }
+
+    .mini-quote {
+      font-size: 0.74rem;
+      line-height: 1.35;
+      color: var(--text-brown);
+      text-align: right;
+    }
+
+    .bullet-info-list {
+      list-style: none;
+      font-size: 0.78rem;
+      line-height: 1.55;
+      padding-left: 4px;
+    }
+
+    .bullet-info-list li::before {
+      content: "♥ ";
+      color: var(--text-pink);
+      font-size: 0.7rem;
+    }
+
+    /* Grade 2x2 de Imagens Personalizáveis */
+    .photo-grid-2x2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .photo-tile {
+      aspect-ratio: 1 / 1;
+      border: 3px solid var(--choco-dark);
+      outline: 2px dashed var(--ribbon-pink);
+      outline-offset: -4px;
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      background: #f7dce2;
+    }
+
+    .photo-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s;
+    }
+
+    .photo-tile:hover img {
+      transform: scale(1.06);
+    }
+
+    /* Páginas Extras (Amigos/Personagens & Personalidade/Gostos) */
+    .subpage-header {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .subpage-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.5rem;
+      color: var(--text-pink);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 14px;
+    }
+
+    .friend-card {
+      background: #fff4f6;
+      border: 2.5px solid var(--choco-dark);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      box-shadow: 0 3px 0 var(--ribbon-pink);
+    }
+
+    .char-avatar {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 8px;
+      border-radius: 50%;
+      border: 3px dashed var(--choco-dark);
+      padding: 3px;
+      background: var(--cream);
+      position: relative;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .char-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .friend-name {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.65rem;
+      color: var(--choco-dark);
+    }
+
+    .friend-role {
+      display: inline-block;
+      background: var(--ribbon-pink);
+      color: var(--choco-dark);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 12px;
+      margin-bottom: 6px;
+    }
+
+    .friend-desc {
+      font-size: 0.8rem;
+      line-height: 1.4;
+    }
+
+    /* Página 3: Personalidade & Gostos */
+    .personality-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .trait-box {
+      background: #fff4f6;
+      border: 2px dashed var(--choco-dark);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .trait-box h3 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.75rem;
+      color: var(--text-pink);
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .meter-row {
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+    }
+
+    .meter-label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .meter-bar {
+      width: 100%;
+      height: 10px;
+      background: #ebd3d8;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--choco-dark);
+    }
+
+    .meter-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--ribbon-pink), var(--text-pink));
+    }
+
+    .likes-dislikes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      font-size: 0.8rem;
+    }
+
+    .likes-dislikes ul {
+      list-style: none;
+    }
+
+    .likes-dislikes li {
+      margin-bottom: 4px;
+    }
+
+    /* Rodapé de Navegação com 3 Botões */
+    .footer-nav {
+      background-color: var(--choco-dark);
+      padding: 16px 14px 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .nav-btn {
+      background: var(--cream);
+      border: 3px solid var(--choco-dark);
+      outline: 2.5px dashed var(--choco-dark);
+      outline-offset: -6px;
+      border-radius: 8px;
+      padding: 10px 6px;
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.95rem;
+      color: var(--choco-dark);
+      cursor: pointer;
+      transition: transform 0.18s, background-color 0.18s, box-shadow 0.18s;
+      box-shadow: 0 4px 0 #2b1712;
+    }
+
+    .nav-btn:hover {
+      background: #fbe6eb;
+      transform: translateY(-2px);
+    }
+
+    .nav-btn.active {
+      background: var(--ribbon-pink);
+      transform: translateY(1px);
+      box-shadow: 0 2px 0 #2b1712;
+    }
+
+    .credits {
+      text-align: center;
+      color: var(--cream);
+      font-size: 0.78rem;
+      padding-bottom: 12px;
+      opacity: 0.85;
+      letter-spacing: 0.5px;
+    }
+
+    /* Estilo quando o modo de edição está ativo */
+    [contenteditable="true"] {
+      outline: 1.5px dashed var(--text-pink);
+      background-color: rgba(244, 198, 207, 0.25);
+      border-radius: 4px;
+      padding: 0 3px;
+    }
+
+    /* Responsividade para Celular */
+    @media (max-width: 640px) {
+      .home-grid,
+      .right-col,
+      .personality-grid {
+        grid-template-columns: 1fr;
+      }
+      .welcome-text {
+        font-size: 1.85rem;
+      }
+      .nav-btn {
+        font-size: 1.55rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de Ferramentas para Personalizar -->
+  <div class="toolbar">
+    <span>🍰 Personalizar:</span>
+    <button class="tool-btn" id="toggleEditBtn" onclick="toggleEditMode()">✏️ Editar Textos</button>
+    <button class="tool-btn" onclick="alert('Dica fofa: Clique em qualquer foto da página (perfil, quadradinhos ou avatares) para trocar pela sua imagem! ♡')">🖼️ Como trocar fotos</button>
+  </div>
+
+  <!-- Input invisível para troca de imagens -->
+  <input type="file" id="imageUploader" accept="image/*" style="display: none;">
+
+  <!-- Cartão Principal -->
+  <div class="main-card">
+    
+    <!-- Topo com Fita e Laço -->
+    <div class="top-ribbon-area">
+      <div class="ribbon-band"></div>
+      <svg class="top-bow" viewBox="0 0 160 65" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M80 28 C55 5, 25 10, 32 32 C38 48, 65 36, 80 30 Z" fill="#f4c6cf" stroke="#c88393" stroke-width="2"/>
+        <path d="M80 28 C105 5, 135 10, 128 32 C122 48, 95 36, 80 30 Z" fill="#f4c6cf" stroke="#c88393" stroke-width="2"/>
+        <path d="M75 30 L42 58 L55 60 L80 34 Z" fill="#eab0bc" stroke="#c88393" stroke-width="1.5"/>
+        <path d="M85 30 L118 58 L105 60 L80 34 Z" fill="#eab0bc" stroke="#c88393" stroke-width="1.5"/>
+        <rect x="72" y="21" width="16" height="15" rx="5" fill="#f9d8df" stroke="#c88393" stroke-width="2"/>
+      </svg>
+    </div>
+
+    <!-- Cabeçalho Barra de Chocolate -->
+    <div class="chocolate-header">
+      <span class="choco-heart-deco">🍫</span>
+      <div class="welcome-banner">
+        <h1 class="welcome-text editable">Welcome To...</h1>
+      </div>
+      <span class="choco-heart-deco">🧁</span>
+    </div>
+
+    <!-- Divisória de Renda e Babados -->
+    <div class="lace-divider"></div>
+
+    <!-- Corpo Principal -->
+    <div class="body-wrapper">
+      <div class="inner-box">
+
+        <!-- PÁGINA 1: HOME -->
+        <div id="page-home" class="page-slide active">
+          <div class="home-grid">
+            
+            <!-- Coluna Esquerda -->
+            <aside class="left-col">
+              <div class="avatar-frame" onclick="triggerImageChange('main-avatar')">
+                <span class="avatar-bow-top">🎀</span>
+                <img id="main-avatar" src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=400&q=80" alt="Avatar">
+                <span class="change-photo-hint">Trocar foto</span>
+              </div>
+
+              <div class="ribbon-divider-small"></div>
+
+              <div class="social-list">
+                <div class="social-item">
+                  <div class="social-icon-box">📷</div>
+                  <a href="#instagram" class="social-pill editable" onclick="return preventNavWhenEditing(event)">Instagram</a>
+                </div>
+                <div class="social-item">
+                  <div class="social-icon-box">♪</div>
+                  <a href="#tiktok" class="social-pill editable" onclick="return preventNavWhenEditing(event)">TikTok</a>
+                </div>
+                <div class="social-item">
+                  <div class="social-icon-box">🕊️</div>
+                  <a href="#twitter" class="social-pill editable" onclick="return preventNavWhenEditing(event)">Twitter / X</a>
+                </div>
+                <div class="social-item">
+                  <div class="social-icon-box">♡</div>
+                  <a href="#vgen" class="social-pill editable" onclick="return preventNavWhenEditing(event)">Carrd / VGen</a>
+                </div>
+              </div>
+            </aside>
+
+            <!-- Coluna Direita -->
+            <section class="right-col">
+              <!-- Sub-coluna Central (Nome & Sobre Mim) -->
+              <div>
+                <h2 class="name-title editable">Ƹ Seu Nome Ʒ.</h2>
+                <div class="pink-bow-hr">🎀</div>
+                <p class="info-tags editable">ela/dela ⋮ 17 anos ⋮ Brasil</p>
+                <p class="bio-snippet editable">
+                  Bem-vindo(a) ao meu cantinho doce! Aqui compartilho minhas artes, personagens favoritos, amigos queridos e tudo o que deixa meu coração quentinho.
+                </p>
+
+                <div class="heart-line">♥ • ♥ • ♥ • ♥ • ♥</div>
+
+                <h3 class="section-script-title editable">About me</h3>
+                <div class="pink-bow-hr">🎀</div>
+                <p class="about-box editable">
+                  ❝ Apaixonada por estética Sweet Lolita, docinhos de morango, laços de cetim e tardes chuvosas ouvindo músicas calminhas. Clique nos botões lá embaixo para conhecer meus amigos e minha personalidade! ♡
+                </p>
+              </div>
+
+              <!-- Sub-coluna Direita (Detalhes & Grade 2x2) -->
+              <div class="side-mini-col">
+                <div class="top-quote-row">
+                  <span class="cute-sticker">☂️</span>
+                  <p class="mini-quote editable">
+                    Feito com açúcar, renda e muito carinho.
+                  </p>
+                </div>
+
+                <ul class="bullet-info-list">
+                  <li class="editable">Signo: Peixes / Libra</li>
+                  <li class="editable">MBTI: INFP-T</li>
+                  <li class="editable">Doce fav: Morango c/ choc</li>
+                  <li class="editable">Status: Sonhando acordada</li>
+                  <li class="editable">Comissões: Abertas ♡</li>
+                </ul>
+
+                <div class="heart-line">♥ • ♥ • ♥</div>
+
+                <!-- Grade 2x2 de Imagens Personalizáveis -->
+                <div class="photo-grid-2x2">
+                  <div class="photo-tile" onclick="triggerImageChange('tile-1')">
+                    <img id="tile-1" src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=300&q=80" alt="Foto 1">
+                    <span class="change-photo-hint">Trocar</span>
+                  </div>
+                  <div class="photo-tile" onclick="triggerImageChange('tile-2')">
+                    <img id="tile-2" src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=300&q=80" alt="Foto 2">
+                    <span class="change-photo-hint">Trocar</span>
+                  </div>
+                  <div class="photo-tile" onclick="triggerImageChange('tile-3')">
+                    <img id="tile-3" src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=300&q=80" alt="Foto 3">
+                    <span class="change-photo-hint">Trocar</span>
+                  </div>
+                  <div class="photo-tile" onclick="triggerImageChange('tile-4')">
+                    <img id="tile-4" src="https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=300&q=80" alt="Foto 4">
+                    <span class="change-photo-hint">Trocar</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+          </div>
+        </div>
+
+        <!-- PÁGINA 2: AMIGOS & PERSONAGENS -->
+        <div id="page-friends" class="page-slide">
+          <div class="subpage-header">
+            <h2 class="subpage-title editable">Ƹ Amigos & Personagens Ʒ</h2>
+            <div class="pink-bow-hr">🎀</div>
+            <p class="bio-snippet editable">Pessoas especiais e meus OCs / personagens favoritos do universo!</p>
+          </div>
+
+          <div class="cards-grid">
+            <div class="friend-card">
+              <div class="char-avatar" onclick="triggerImageChange('char-1')">
+                <img id="char-1" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=250&q=80" alt="Amigo 1">
+                <span class="change-photo-hint">Foto</span>
+              </div>
+              <h3 class="friend-name editable">Chocola</h3>
+              <span class="friend-role editable">Melhor Amiga ♡</span>
+              <p class="friend-desc editable">Sempre me manda memes fofos e topa qualquer maratona de anime ou café da tarde.</p>
+            </div>
+
+            <div class="friend-card">
+              <div class="char-avatar" onclick="triggerImageChange('char-2')">
+                <img id="char-2" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=250&q=80" alt="Personagem 2">
+                <span class="change-photo-hint">Foto</span>
+              </div>
+              <h3 class="friend-name editable">Strawberry OC</h3>
+              <span class="friend-role editable">Minha OC Principal</span>
+              <p class="friend-desc editable">Uma confeiteira mágica que mora numa casa de biscoito e coleciona fitas cor-de-rosa.</p>
+            </div>
+
+            <div class="friend-card">
+              <div class="char-avatar" onclick="triggerImageChange('char-3')">
+                <img id="char-3" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=250&q=80" alt="Personagem 3">
+                <span class="change-photo-hint">Foto</span>
+              </div>
+              <h3 class="friend-name editable">Mochi</h3>
+              <span class="friend-role editable">Comfort Character</span>
+              <p class="friend-desc editable">Personagem conforto que me inspira a desenhar e escrever histórias delicadas.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- PÁGINA 3: PERSONALIDADE & GOSTOS -->
+        <div id="page-personality" class="page-slide">
+          <div class="subpage-header">
+            <h2 class="subpage-title editable">Ƹ Personalidade & Gostos Ʒ</h2>
+            <div class="pink-bow-hr">🎀</div>
+            <p class="bio-snippet editable">Um pouquinho mais sobre meu jeitinho, interesses e hobbies!</p>
+          </div>
+
+          <div class="personality-grid">
+            <div class="trait-box">
+              <h3 class="editable">Meu Jeitinho</h3>
+              <div class="meter-row">
+                <div class="meter-label"><span>Criatividade & Arte</span><span>95%</span></div>
+                <div class="meter-bar"><div class="meter-fill" style="width: 95%;"></div></div>
+              </div>
+              <div class="meter-row">
+                <div class="meter-label"><span>Doçura & Carinho</span><span>100%</span></div>
+                <div class="meter-bar"><div class="meter-fill" style="width: 100%;"></div></div>
+              </div>
+              <div class="meter-row">
+                <div class="meter-label"><span>Timidez</span><span>75%</span></div>
+                <div class="meter-bar"><div class="meter-fill" style="width: 75%;"></div></div>
+              </div>
+              <div class="meter-row">
+                <div class="meter-label"><span>Energia Social</span><span>60%</span></div>
+                <div class="meter-bar"><div class="meter-fill" style="width: 60%;"></div></div>
+              </div>
+            </div>
+
+            <div class="trait-box">
+              <h3 class="editable">Favoritos & Não Gosto</h3>
+              <div class="likes-dislikes">
+                <div>
+                  <strong>♡ Amo:</strong>
+                  <ul>
+                    <li class="editable">• Bolos & morangos</li>
+                    <li class="editable">• Laços e rendas</li>
+                    <li class="editable">• Jogos aconchegantes</li>
+                    <li class="editable">• Desenhar OCs</li>
+                  </ul>
+                </div>
+                <div>
+                  <strong>✕ Evito:</strong>
+                  <ul>
+                    <li class="editable">• Café muito amargo</li>
+                    <li class="editable">• Dias muito quentes</li>
+                    <li class="editable">• Barulho alto</li>
+                    <li class="editable">• Gente grossa</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Segunda Divisória de Renda -->
+    <div class="lace-divider"></div>
+
+    <!-- Navegação entre Páginas -->
+    <nav class="footer-nav">
+      <button class="nav-btn active" onclick="switchPage('home', this)">Home</button>
+      <button class="nav-btn" onclick="switchPage('friends', this)">Amigos</button>
+      <button class="nav-btn" onclick="switchPage('personality', this)">Gostos</button>
+    </nav>
+
+    <div class="credits editable">by seu-nome.carrd.co ♡</div>
+  </div>
+
+  <script>
+    let isEditing = false;
+    let currentTargetImgId = null;
+
+    // Alternar entre as páginas da apresentação
+    function switchPage(pageId, btnElement) {
+      document.querySelectorAll('.page-slide').forEach(slide => {
+        slide.classList.remove('active');
+      });
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+
+      document.getElementById('page-' + pageId).classList.add('active');
+      btnElement.classList.add('active');
+    }
+
+    // Ativar / desativar edição de textos
+    function toggleEditMode() {
+      isEditing = !isEditing;
+      const btn = document.getElementById('toggleEditBtn');
+      const editables = document.querySelectorAll('.editable');
+
+      editables.forEach(el => {
+        el.contentEditable = isEditing;
+      });
+
+      if (isEditing) {
+        btn.classList.add('active');
+        btn.textContent = '✅ Salvar Textos';
+      } else {
+        btn.classList.remove('active');
+        btn.textContent = '✏️ Editar Textos';
+      }
+    }
+
+    // Evita abrir link enquanto edita o nome do botão social
+    function preventNavWhenEditing(e) {
+      if (isEditing) {
+        e.preventDefault();
+        return false;
+      }
+      return true;
+    }
+
+    // Trocar qualquer imagem ao clicar nela
+    function triggerImageChange(imgId) {
+      currentTargetImgId = imgId;
+      document.getElementById('imageUploader').click();
+    }
+
+    document.getElementById('imageUploader').addEventListener('change', function(event) {
+      const file = event.target.files[0];
+      if (file && currentTargetImgId) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          document.getElementById(currentTargetImgId).src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+      this.value = '';
+    });
+  </script>
+</body>
+</html>
